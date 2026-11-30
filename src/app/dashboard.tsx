@@ -26,6 +26,7 @@ export default function Dashboard() {
   const [nome, setNome] = useState('Aluno');
   const [cartaoFinal, setCartaoFinal] = useState<string | null>(null);
   const [modalCartao, setModalCartao] = useState(false);
+  const [modalPlano, setModalPlano] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
 
   useEffect(() => {
@@ -38,6 +39,17 @@ export default function Dashboard() {
   }, []);
 
   const plano = PLANOS.find((p) => p.id === planoId) ?? PLANOS[0];
+
+  function trocarPlano(novoPlanoId: string, novoPlanoNome: string) {
+    setModalPlano(false);
+    if (novoPlanoId === plano.id) return;
+
+    router.setParams({ plano: novoPlanoId });
+    Alert.alert(
+      'Plano atualizado',
+      `Sua assinatura foi alterada para o Plano ${novoPlanoNome}!`
+    );
+  }
 
   async function sairDaConta() {
     setMenuAberto(false);
@@ -251,7 +263,12 @@ export default function Dashboard() {
           </View>
         </View>
 
-        <Pressable style={styles.botaoPrincipal} accessibilityRole="button">
+        <Pressable
+          style={styles.botaoPrincipal}
+          onPress={() => setModalPlano(true)}
+          accessibilityRole="button"
+          accessibilityLabel={TEXTO_GERENCIAR[plano.id]}
+        >
           <Text style={styles.botaoPrincipalTexto}>
             {TEXTO_GERENCIAR[plano.id]}
           </Text>
@@ -305,6 +322,72 @@ export default function Dashboard() {
               <Text style={styles.menuItemSairTexto}>Sair</Text>
             </Pressable>
           </View>
+        </Pressable>
+      </Modal>
+
+      <Modal
+        visible={modalPlano}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setModalPlano(false)}
+      >
+        <Pressable
+          style={styles.planoModalOverlay}
+          onPress={() => setModalPlano(false)}
+        >
+          <Pressable
+            style={styles.planoModalBox}
+            onPress={() => {}}
+            accessibilityViewIsModal
+          >
+            <View style={styles.planoModalTopo}>
+              <Text style={styles.planoModalTitulo}>Gerenciar Plano</Text>
+              <Pressable
+                onPress={() => setModalPlano(false)}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityLabel="Fechar janela de planos"
+              >
+                <Ionicons name="close" size={24} color="#FFFFFF" />
+              </Pressable>
+            </View>
+
+            <Text style={styles.planoModalSubtitulo}>
+              Escolha o plano ideal para os seus treinos:
+            </Text>
+
+            {PLANOS.map((item) => {
+              const ativo = item.id === plano.id;
+              return (
+                <Pressable
+                  key={item.id}
+                  style={[styles.planoOpcao, ativo && styles.planoOpcaoAtivo]}
+                  onPress={() => trocarPlano(item.id, item.nome)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: ativo }}
+                >
+                  <View>
+                    <Text style={styles.planoOpcaoNome}>Plano {item.nome}</Text>
+                    <Text style={styles.planoOpcaoPreco}>
+                      {item.preco} / Mês
+                    </Text>
+                  </View>
+
+                  {ativo ? (
+                    <View style={styles.planoBadgeAtual}>
+                      <Text style={styles.planoBadgeAtualTexto}>Atual</Text>
+                    </View>
+                  ) : (
+                    <Ionicons
+                      name="chevron-forward"
+                      size={20}
+                      color="#FFB800"
+                    />
+                  )}
+                </Pressable>
+              );
+            })}
+          </Pressable>
         </Pressable>
       </Modal>
 

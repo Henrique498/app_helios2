@@ -312,4 +312,71 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
+
+  // Modal de gerenciar / trocar plano
+  planoModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    justifyContent: 'flex-end',
+  },
+  planoModalBox: {
+    backgroundColor: '#0D1B2A',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 22,
+    borderTopWidth: 1,
+    borderColor: '#1E2D3D',
+    gap: 12,
+  },
+  planoModalTopo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  planoModalTitulo: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  planoModalSubtitulo: {
+    color: '#A0AEC0',
+    fontSize: 13,
+    marginBottom: 4,
+  },
+  planoOpcao: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#1A2B4A',
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#1E2D3D',
+  },
+  planoOpcaoAtivo: {
+    borderColor: '#FFB800',
+    backgroundColor: '#101F31',
+  },
+  planoOpcaoNome: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  planoOpcaoPreco: {
+    color: '#FFB800',
+    fontSize: 13,
+    fontWeight: '700',
+    marginTop: 2,
+  },
+  planoBadgeAtual: {
+    backgroundColor: '#FFB800',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+  planoBadgeAtualTexto: {
+    color: '#0D1A29',
+    fontSize: 12,
+    fontWeight: '700',
+  },
 });
