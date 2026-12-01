@@ -1,38 +1,129 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: '#0A0F1D' },
-  conteudo: { paddingHorizontal: 24, paddingTop: 60, paddingBottom: 40 },
-  voltar: { marginBottom: 8 },
-  logoTexto: { color: '#FFFFFF', fontSize: 32, textAlign: 'center' },
-  titulo: {
-    color: '#FFB800',
-    fontSize: 28,
-    textAlign: 'center',
+  tela: {
+    flex: 1,
+    backgroundColor: '#0B1220',
+  },
+
+  conteudo: {
+    flexGrow: 1,
+    paddingHorizontal: 24,
+    paddingTop: 110, // Espaço reservado para a logo universal do _layout.tsx
+    paddingBottom: 40,
+  },
+
+  voltar: {
+    position: 'absolute',
+    top: 22,
+    left: 20,
+    padding: 6,
+    zIndex: 10,
+  },
+
+  card: {
+    backgroundColor: '#111C33',
+    borderWidth: 1,
+    borderColor: '#1E3A8A',
+    borderTopWidth: 3,
+    borderTopColor: '#2563EB', // Detalhe do cachecol do Shiny Greninja
+    borderRadius: 20,
+    padding: 22,
+  },
+
+  headerSpacing: {
+    alignItems: 'center',
     marginBottom: 24,
   },
-  campo: { marginBottom: 16 },
-  label: { color: '#FFFFFF', fontSize: 14, marginBottom: 6 },
+
+  titulo: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: '700',
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+
+  subtitulo: {
+    color: '#E2E8F0',
+    fontSize: 13,
+    textAlign: 'center',
+    opacity: 0.75,
+  },
+
+  campo: {
+    marginBottom: 16,
+  },
+
+  label: {
+    color: '#E2E8F0',
+    fontSize: 13,
+    fontWeight: '600',
+    marginBottom: 6,
+  },
+
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0E1729',
+    backgroundColor: '#0B1220',
     borderWidth: 1,
-    borderColor: '#1F2A44',
+    borderColor: '#1E3A8A',
     borderRadius: 12,
-    paddingHorizontal: 12,
-    height: 48,
+    paddingHorizontal: 14,
+    minHeight: 52,
   },
-  input: { flex: 1, color: '#FFFFFF', fontSize: 14 },
+
+  inputIcon: {
+    marginRight: 10,
+  },
+
+  input: {
+    flex: 1,
+    color: '#FFFFFF',
+    fontSize: 15,
+  },
+
   botao: {
-    backgroundColor: '#FFB800',
-    borderRadius: 24,
-    height: 48,
+    backgroundColor: '#2563EB',
+    borderRadius: 12,
+    minHeight: 54,
     alignItems: 'center',
     justifyContent: 'center',
-    alignSelf: 'center',
-    paddingHorizontal: 32,
-    marginTop: 16,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: '#38BDF8',
   },
-  botaoTexto: { color: '#000000', fontSize: 16 },
+
+  botaoTexto: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '800',
+  },
+
+  loginContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 20,
+    gap: 6,
+  },
+
+  loginTexto: {
+    color: '#E2E8F0',
+    fontSize: 14,
+    opacity: 0.8,
+  },
+
+  loginLink: {
+    color: '#FB7185', // Destaque na cor do cachecol
+    fontSize: 14,
+    fontWeight: '700',
+  },
+
+  footerText: {
+    color: '#38BDF8',
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 28,
+    opacity: 0.6,
+  },
 });

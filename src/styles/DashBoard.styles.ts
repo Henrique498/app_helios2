@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: '#0A0F1D' },
+  tela: { flex: 1, backgroundColor: '#0B1220' },
   conteudo: { paddingBottom: 40 },
 
   cabecalho: {
@@ -12,10 +12,10 @@ export const styles = StyleSheet.create({
     paddingTop: 44,
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#FFB800',
+    borderBottomColor: '#38BDF8',
   },
   logo: { color: '#FFFFFF', fontSize: 32 },
-  logoGym: { color: '#FFCC00' },
+  logoGym: { color: '#7DD3FC' },
 
   corpo: { paddingHorizontal: 20 },
   saudacao: {
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     gap: 10,
     marginVertical: 14,
   },
-  saudacaoTexto: { color: '#FFB800', fontSize: 24 },
+  saudacaoTexto: { color: '#38BDF8', fontSize: 24 },
 
   calendario: {
     borderWidth: 1,
@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  celulaAtiva: { backgroundColor: '#FFB800' },
+  celulaAtiva: { backgroundColor: '#38BDF8' },
   celulaTexto: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   celulaTextoAtivo: { color: '#0D1A29' },
 
@@ -99,7 +99,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  seletorItemAtivo: { backgroundColor: '#FFB800' },
+  seletorItemAtivo: { backgroundColor: '#38BDF8' },
   seletorItemTexto: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   seletorItemTextoAtivo: { color: '#0D1A29' },
 
@@ -107,7 +107,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: '#FFB800',
+    backgroundColor: '#38BDF8',
     borderRadius: 12,
     height: 56,
     paddingHorizontal: 22,
@@ -129,14 +129,14 @@ export const styles = StyleSheet.create({
     padding: 14,
   },
   atalhoPressionado: {
-    borderColor: '#FFB800',
+    borderColor: '#38BDF8',
     backgroundColor: '#101F31',
   },
   atalhoIcone: {
     width: 38,
     height: 38,
     borderRadius: 10,
-    backgroundColor: 'rgba(255, 184, 0, 0.14)',
+    backgroundColor: 'rgba(56, 189, 248, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
@@ -154,7 +154,7 @@ export const styles = StyleSheet.create({
   selo: {
     alignSelf: 'flex-start',
     borderWidth: 1,
-    borderColor: '#2D3748',
+    borderColor: '#E11D48',
     backgroundColor: '#0A0F1D',
     borderRadius: 15,
     paddingHorizontal: 18,
@@ -167,9 +167,9 @@ export const styles = StyleSheet.create({
     fontWeight: '900',
     marginTop: 8,
   },
-  planoNomeDestaque: { color: '#FFB800' },
+  planoNomeDestaque: { color: '#38BDF8' },
   planoPreco: {
-    color: '#FFB800',
+    color: '#38BDF8',
     fontSize: 12,
     fontWeight: '700',
     marginTop: 4,
@@ -194,12 +194,12 @@ export const styles = StyleSheet.create({
   cartaoFinal: { color: '#FFFFFF', fontSize: 12 },
   botaoAlterar: {
     borderWidth: 1,
-    borderColor: '#FFB800',
+    borderColor: '#38BDF8',
     borderRadius: 9,
     paddingHorizontal: 16,
     paddingVertical: 5,
   },
-  botaoAlterarTexto: { color: '#FFB800', fontSize: 14 },
+  botaoAlterarTexto: { color: '#38BDF8', fontSize: 14 },
   statusLinha: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -210,7 +210,7 @@ export const styles = StyleSheet.create({
   statusTexto: { color: '#FFFFFF', fontSize: 12, fontWeight: '600' },
 
   botaoPrincipal: {
-    backgroundColor: '#FFB800',
+    backgroundColor: '#38BDF8',
     borderRadius: 12,
     height: 56,
     alignItems: 'center',
@@ -261,7 +261,7 @@ export const styles = StyleSheet.create({
   },
 
   celulaComTreino: {
-    backgroundColor: '#FFB800',
+    backgroundColor: '#38BDF8',
   },
   celulaDescanso: {
     backgroundColor: '#131F36',
@@ -302,7 +302,7 @@ export const styles = StyleSheet.create({
     marginTop: 2,
   },
   botaoAdicionarDescanso: {
-    backgroundColor: '#FFB800',
+    backgroundColor: '#38BDF8',
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -354,7 +354,7 @@ export const styles = StyleSheet.create({
     borderColor: '#1E2D3D',
   },
   planoOpcaoAtivo: {
-    borderColor: '#FFB800',
+    borderColor: '#38BDF8',
     backgroundColor: '#101F31',
   },
   planoOpcaoNome: {
@@ -363,13 +363,13 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
   },
   planoOpcaoPreco: {
-    color: '#FFB800',
+    color: '#38BDF8',
     fontSize: 13,
     fontWeight: '700',
     marginTop: 2,
   },
   planoBadgeAtual: {
-    backgroundColor: '#FFB800',
+    backgroundColor: '#38BDF8',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,

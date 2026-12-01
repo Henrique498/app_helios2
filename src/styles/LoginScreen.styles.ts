@@ -3,66 +3,135 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0F1D',
+    backgroundColor: '#0B1220', // Base azul escuro do seu README
   },
 
-  content: {
-    flex: 1,
-    paddingHorizontal: 24,
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 110,
+    paddingBottom: 32,
   },
 
-  logo: {
-    width: 180,
-    height: 60,
-    alignSelf: 'center',
-    marginBottom: 48,
+  backButton: {
+    position: 'absolute',
+    top: 22,
+    left: 20,
+    padding: 6,
+    zIndex: 10,
+  },
+
+  card: {
+    backgroundColor: '#111C33', // Um tom acima do fundo para destacar o card
+    borderWidth: 1,
+    borderColor: '#1E3A8A', // Azul royal do seu banner
+    borderTopWidth: 3,
+    borderTopColor: '#2563EB', // Detalhe superior na cor do cachecol do Shiny Greninja
+    borderRadius: 20,
+    padding: 22,
+  },
+
+  headerSpacing: {
+    alignItems: 'center',
+    marginBottom: 24,
   },
 
   title: {
-    color: '#FCA311',
-    fontSize: 24,
-    fontWeight: '600',
-    textAlign: 'center',
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: '700',
+    marginBottom: 4,
   },
 
   subtitle: {
-    color: '#9A9EB0',
-    fontSize: 13,
+    color: '#E2E8F0', // Mesma cor de texto do seu README
+    fontSize: 14,
     textAlign: 'center',
-    marginTop: 6,
-    marginBottom: 32,
+    opacity: 0.75,
+  },
+
+  label: {
+    color: '#E2E8F0',
+    fontSize: 13,
+    fontWeight: '600',
+    marginBottom: 6,
+  },
+
+  inputWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#0B1220', // Contraste interno dentro do card
+    borderWidth: 1,
+    borderColor: '#1E3A8A',
+    borderRadius: 12,
+    minHeight: 52,
+    paddingHorizontal: 14,
+    marginBottom: 16,
+  },
+
+  passwordWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#0B1220',
+    borderWidth: 1,
+    borderColor: '#1E3A8A',
+    borderRadius: 12,
+    minHeight: 52,
+    paddingHorizontal: 14,
+    marginBottom: 24,
+  },
+
+  inputIcon: {
+    marginRight: 10,
   },
 
   input: {
-    backgroundColor: '#0F1A2B',
-    borderWidth: 1,
-    borderColor: '#1B2A42',
-    borderRadius: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    flex: 1,
     color: '#FFFFFF',
-    fontSize: 14,
-    marginBottom: 14,
-  },
-
-  registerLink: {
-    Color: '#FCA311',
-    fontSize: 12,
-    textDecorationLine: 'underline',
-    marginBottom: 32,
+    fontSize: 15,
   },
 
   button: {
-    backgroundColor: '#FFB800',
-    borderRadius: 10,
-    paddingVertical: 16,
+    backgroundColor: '#2563EB', // Azul vibrante do degradê do banner
+    borderRadius: 12,
+    minHeight: 54,
     alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#38BDF8', // Brilho ciano sutil na borda do botão
   },
 
-  buttoText: {
-    color: '#0A0B0E',
-    fontSize: 16,
-    fontWeight: '600',
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '800',
+  },
+
+  registerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 22,
+    gap: 6,
+  },
+
+  registerText: {
+    color: '#E2E8F0',
+    fontSize: 14,
+    opacity: 0.8,
+  },
+
+  registerLink: {
+    color: '#FB7185', // Rosa/vermelho do cachecol para chamar atenção na ação secundária
+    fontSize: 14,
+    fontWeight: '700',
+  },
+
+  footerText: {
+    color: '#38BDF8',
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 32,
+    opacity: 0.6,
   },
 });

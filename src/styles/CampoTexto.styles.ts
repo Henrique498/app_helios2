@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     borderColor: '#D1D1D6',
     borderRadius: 2,
   },
-  caixaFoco: { borderColor: '#FFB800' },
+  caixaFoco: { borderColor: '#38BDF8' },
 
   input: { flex: 1, color: '#FFFFFF', fontSize: 14 },
   inputClaro: { color: '#0A0F1D', fontSize: 12 },

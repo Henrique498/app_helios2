@@ -33,14 +33,33 @@ const CONFIG_LOGO_FIGMA: Record<
     mostrarTexto: true,
     transparente: true,
   },
-  '/login': { size: 'lg', top: 56, mostrarTexto: true },
-  '/LoginScreen': { size: 'lg', top: 56, mostrarTexto: true },
-  '/cadastro': { size: 'md', top: 8, mostrarTexto: true },
-  '/RegisterScreen': { size: 'md', top: 8, mostrarTexto: true },
-  '/controle-matriculas': { size: 'sm', top: 8, mostrarTexto: false },
-  '/cadastro-instrutor': { size: 'md', top: 8, mostrarTexto: true },
+  '/login': { size: 'lg', top: 56, mostrarTexto: true, transparente: true },
+  '/LoginScreen': {
+    size: 'lg',
+    top: 56,
+    mostrarTexto: true,
+    transparente: true,
+  },
+  '/cadastro': { size: 'md', top: 8, mostrarTexto: true, transparente: true },
+  '/RegisterScreen': {
+    size: 'md',
+    top: 8,
+    mostrarTexto: true,
+    transparente: true,
+  },
+  '/controle-matriculas': {
+    size: 'sm',
+    top: 8,
+    mostrarTexto: false,
+    transparente: true,
+  },
+  '/cadastro-instrutor': {
+    size: 'md',
+    top: 8,
+    mostrarTexto: true,
+    transparente: true,
+  },
 };
-
 
 const estadoGlobalInputs = {
   email: '',
@@ -78,14 +97,12 @@ function validarValidadeGlobal(validade: string): string | null {
 function sanitizarPorPlaceholder(placeholder: string, texto: string): string {
   const p = placeholder.toLowerCase();
 
-
   if (p.includes('e-mail') || p.includes('email')) {
     const semEspacos = texto.replace(/\s/g, '');
     estadoGlobalInputs.email = semEspacos;
     return semEspacos;
   }
 
- 
   if (p.includes('validade') || p.includes('mm/aa') || p.includes('expira')) {
     const digitos = texto.replace(/\D/g, '').slice(0, 4);
     const formatado =
@@ -96,14 +113,12 @@ function sanitizarPorPlaceholder(placeholder: string, texto: string): string {
     return formatado;
   }
 
-
   if (p.includes('cartão') || p.includes('cartao') || p.includes('0000 0000')) {
     const digitos = texto.replace(/\D/g, '').slice(0, 16);
     estadoGlobalInputs.numeroCartao = digitos;
     return digitos.replace(/(\d{4})(?=\d)/g, '$1 ');
   }
 
- 
   if (
     p.includes('cvv') ||
     p.includes('cvc') ||
@@ -114,21 +129,18 @@ function sanitizarPorPlaceholder(placeholder: string, texto: string): string {
     return digitos;
   }
 
-  
   if (p.includes('repet') || p.includes('reps')) {
     const num = texto.replace(/\D/g, '');
     if (!num) return '';
     return String(Math.min(100, Number(num)));
   }
 
- 
   if (p.includes('série') || p.includes('serie')) {
     const num = texto.replace(/\D/g, '');
     if (!num) return '';
     return String(Math.min(12, Number(num)));
   }
 
-  
   if (p.includes('carga') || p.includes('peso') || p.includes('kg')) {
     const num = texto.replace(/[^0-9.,]/g, '');
     if (!num) return '';
@@ -137,7 +149,6 @@ function sanitizarPorPlaceholder(placeholder: string, texto: string): string {
     return num;
   }
 
- 
   if (p.includes('descanso') || p.includes('segundos')) {
     const num = texto.replace(/\D/g, '');
     if (!num) return '';
@@ -146,7 +157,6 @@ function sanitizarPorPlaceholder(placeholder: string, texto: string): string {
 
   return texto;
 }
-
 
 if (!(TextInput as any).__validacaoGlobalAplicada) {
   (TextInput as any).__validacaoGlobalAplicada = true;
@@ -176,12 +186,10 @@ if (!(TextInput as any).__validacaoGlobalAplicada) {
   }
 }
 
-
 function validarAntesDeNavegar(destino: any): boolean {
   const rotaDestino =
     typeof destino === 'string' ? destino : destino?.pathname || '';
   const rotaAtual = estadoGlobalInputs.rotaAtual;
-
 
   if (
     (rotaAtual === '/login' || rotaAtual === '/LoginScreen') &&
@@ -196,7 +204,6 @@ function validarAntesDeNavegar(destino: any): boolean {
     }
   }
 
-  
   if (rotaAtual === '/pagamento' && rotaDestino !== '/pagamento') {
     if (estadoGlobalInputs.validadeCartao) {
       const erroValidade = validarValidadeGlobal(
@@ -292,7 +299,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <SafeAreaView
         edges={['top', 'bottom']}
-        style={{ flex: 1, backgroundColor: '#0A0F1D' }}
+        style={{ flex: 1, backgroundColor: '#0B1220' }}
       >
         <StatusBar style="light" />
         <RotinaProvider>
@@ -302,7 +309,7 @@ export default function RootLayout() {
                 headerShown: false,
                 gestureEnabled: true,
                 contentStyle: {
-                  backgroundColor: '#0A0F1D',
+                  backgroundColor: '#0B1220',
                 },
               }}
             />
@@ -318,7 +325,7 @@ export default function RootLayout() {
                   paddingVertical: 2,
                   backgroundColor: configLogo.transparente
                     ? 'transparent'
-                    : '#0A0F1D',
+                    : '#0B1220',
                   alignItems: 'center',
                   zIndex: 20,
                 }}

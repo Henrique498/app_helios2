@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: '#0A0F1D' },
+  tela: { flex: 1, backgroundColor: '#0B1220' },
   conteudo: { paddingHorizontal: 12, paddingTop: 48, paddingBottom: 40 },
   topo: { paddingHorizontal: 12 },
   voltar: { marginBottom: 4 },
@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 16,
   },
-  logoGym: { color: '#FFCC00' },
+  logoGym: { color: '#7DD3FC' },
   pergunta: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   seguro: {
     flexDirection: 'row',
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 6,
   },
-  opcaoSelecionada: { borderColor: '#FFB800', borderWidth: 1.5 },
+  opcaoSelecionada: { borderColor: '#2563EB', borderWidth: 1.5 },
   opcaoTextos: { flex: 1 },
   opcaoTitulo: { color: '#000000', fontSize: 14, marginBottom: 10 },
   marcas: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
@@ -53,12 +53,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  radioSelecionado: { borderColor: '#FFB800' },
+  radioSelecionado: { borderColor: '#2563EB' },
   radioMiolo: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#FFB800',
+    backgroundColor: '#2563EB',
   },
 
   formulario: {
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
   dropdownItem: { padding: 10 },
 
   botaoFinalizar: {
-    backgroundColor: '#FFB800',
+    backgroundColor: '#38BDF8',
     borderRadius: 20,
     height: 36,
     alignItems: 'center',

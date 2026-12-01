@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0F1D',
+    backgroundColor: '#0B1220',
   },
   scrollContent: {
     paddingHorizontal: 20,
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     lineHeight: 38,
   },
   titleHighlight: {
-    color: '#F5B800',
+    color: '#38BDF8',
   },
   subtitle: {
     color: '#9BA3B4',
@@ -36,7 +36,6 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     marginTop: 10,
   },
-
 
   daysRow: {
     flexDirection: 'row',
@@ -56,8 +55,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   dayTabActive: {
-    backgroundColor: '#F5B800',
-    borderColor: '#F5B800',
+    backgroundColor: '#38BDF8',
+    borderColor: '#38BDF8',
   },
   dayTabText: {
     color: '#9BA3B4',
@@ -69,7 +68,6 @@ export const styles = StyleSheet.create({
     fontWeight: '800',
   },
 
-
   card: {
     backgroundColor: '#0D1B2A',
     borderRadius: 16,
@@ -78,7 +76,7 @@ export const styles = StyleSheet.create({
     padding: 16,
   },
   cardHeader: {
-    backgroundColor: '#F5B800',
+    backgroundColor: '#38BDF8',
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -98,7 +96,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     paddingVertical: 24,
   },
-
 
   itemWrapper: {
     borderBottomWidth: 1,
@@ -130,7 +127,7 @@ export const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 10,
-    backgroundColor: 'rgba(245, 184, 0, 0.12)',
+    backgroundColor: 'rgba(56, 189, 248, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -148,7 +145,6 @@ export const styles = StyleSheet.create({
     marginTop: 3,
   },
 
-
   gavetaExpandida: {
     marginTop: 12,
     backgroundColor: '#0A0F1D',
@@ -159,7 +155,7 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   gavetaTitulo: {
-    color: '#F5B800',
+    color: '#38BDF8',
     fontSize: 12,
     fontWeight: '800',
   },
@@ -211,7 +207,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
   },
   metricaDestaque: {
-    color: '#F5B800',
+    color: '#38BDF8',
     fontWeight: '700',
   },
   acoesGavetaRow: {
@@ -222,14 +218,14 @@ export const styles = StyleSheet.create({
   btnSalvarEdicao: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#F5B800',
+    borderColor: '#38BDF8',
     borderRadius: 8,
     height: 38,
     alignItems: 'center',
     justifyContent: 'center',
   },
   btnSalvarEdicaoTexto: {
-    color: '#F5B800',
+    color: '#38BDF8',
     fontSize: 13,
     fontWeight: '700',
   },
@@ -249,10 +245,9 @@ export const styles = StyleSheet.create({
     fontWeight: '800',
   },
 
-
   addButton: {
     borderWidth: 1.5,
-    borderColor: '#F5B800',
+    borderColor: '#38BDF8',
     borderRadius: 24,
     height: 48,
     alignItems: 'center',
@@ -260,12 +255,12 @@ export const styles = StyleSheet.create({
     marginTop: 14,
   },
   addButtonText: {
-    color: '#F5B800',
+    color: '#38BDF8',
     fontSize: 14,
     fontWeight: '700',
   },
   concluirTreinoButton: {
-    backgroundColor: '#F5B800',
+    backgroundColor: '#38BDF8',
     borderRadius: 24,
     height: 48,
     flexDirection: 'row',

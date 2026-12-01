@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0E17',
+    backgroundColor: '#0B1220',
   },
   scrollContent: {
     paddingHorizontal: 20,
@@ -22,7 +22,6 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 
-  
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -55,8 +54,8 @@ export const styles = StyleSheet.create({
     borderColor: '#1F2A3A',
   },
   segmentBtnActive: {
-    backgroundColor: '#F5B800',
-    borderColor: '#F5B800',
+    backgroundColor: '#38BDF8',
+    borderColor: '#38BDF8',
   },
   segmentText: {
     color: '#9BA3B4',
@@ -107,7 +106,6 @@ export const styles = StyleSheet.create({
     marginTop: 4,
   },
 
- 
   exerciseHeaderCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -117,7 +115,7 @@ export const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 12,
-    backgroundColor: '#F5B800',
+    backgroundColor: '#38BDF8',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
@@ -161,7 +159,7 @@ export const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 9,
-    backgroundColor: '#F5B800',
+    backgroundColor: '#38BDF8',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -228,7 +226,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
   },
   primaryButton: {
-    backgroundColor: '#F5B800',
+    backgroundColor: '#38BDF8',
     borderRadius: 12,
     paddingVertical: 15,
     alignItems: 'center',
@@ -239,7 +237,6 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '800',
   },
-
 
   heroTitle: {
     fontSize: 28,

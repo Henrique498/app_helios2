@@ -1,10 +1,9 @@
-
 import { Platform, StatusBar, StyleSheet } from 'react-native';
 
-const COR_FUNDO = '#0A0F1D';
+const COR_FUNDO = '#0B1220';
 const COR_CARD = '#111827';
 const COR_BORDA = '#1E293B';
-const COR_DESTAQUE = '#FFB800';
+const COR_DESTAQUE = '#38BDF8';
 const COR_TEXTO = '#E2E8F0';
 const COR_TEXTO_SUAVE = '#94A3B8';
 

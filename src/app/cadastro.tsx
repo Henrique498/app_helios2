@@ -3,7 +3,9 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   Alert,
+  KeyboardAvoidingView,
   KeyboardTypeOptions,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -25,8 +27,11 @@ type CampoProps = {
   placeholder: string;
   value: string;
   onChangeText: (texto: string) => void;
+  icone: keyof typeof Ionicons.glyphMap;
   keyboardType?: KeyboardTypeOptions;
   secureTextEntry?: boolean;
+  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  maxLength?: number;
   accessibilityHint?: string;
   direita?: React.ReactNode;
 };
@@ -36,13 +41,16 @@ function Campo({
   placeholder,
   value,
   onChangeText,
+  icone,
   keyboardType,
   secureTextEntry,
+  autoCapitalize = 'none',
+  maxLength,
   accessibilityHint,
   direita,
 }: CampoProps) {
   return (
-    <View style={styles.Campo}>
+    <View style={styles.campo}>
       <Text
         style={styles.label}
         importantForAccessibility="no"
@@ -51,6 +59,14 @@ function Campo({
         {label}
       </Text>
       <View style={styles.inputBox}>
+        <Ionicons
+          name={icone}
+          size={20}
+          color="#94A3B8"
+          style={styles.inputIcon}
+          importantForAccessibility="no"
+          accessibilityElementsHidden
+        />
         <TextInput
           style={styles.input}
           placeholder={placeholder}
@@ -61,7 +77,8 @@ function Campo({
           onChangeText={onChangeText}
           keyboardType={keyboardType}
           secureTextEntry={secureTextEntry}
-          autoCapitalize="none"
+          autoCapitalize={autoCapitalize}
+          maxLength={maxLength}
         />
         {direita}
       </View>
@@ -121,121 +138,155 @@ export default function Cadastro() {
   }
 
   return (
-    <ScrollView
+    <KeyboardAvoidingView
       style={styles.tela}
-      contentContainerStyle={styles.conteudo}
-      keyboardShouldPersistTaps="handled"
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Pressable
-        onPress={() => router.back()}
-        style={styles.voltar}
-        hitSlop={12}
-        accessibilityRole="button"
-        accessibilityLabel="Voltar"
+      <ScrollView
+        contentContainerStyle={styles.conteudo}
+        keyboardShouldPersistTaps="handled"
       >
-        <Ionicons name="arrow-back" size={24} color={'#FFFFFF'} />
-      </Pressable>
+        <Pressable
+          onPress={() => router.back()}
+          style={styles.voltar}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+        >
+          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+        </Pressable>
 
-      <Text style={styles.logoTexto}>Helios</Text>
-      <Text style={styles.titulo} accessibilityRole="header">
-        Cadastro de alunos
-      </Text>
+        <View style={styles.card}>
+          <View style={styles.headerSpacing}>
+            <Text style={styles.titulo} accessibilityRole="header">
+              Cadastro de alunos
+            </Text>
+            <Text style={styles.subtitulo}>
+              Preencha seus dados para começar a treinar
+            </Text>
+          </View>
 
-      <Campo
-        label="Nome Completo"
-        placeholder="Digite seu nome"
-        value={nome}
-        onChangeText={setNome}
-      />
+          <Campo
+            label="Nome Completo"
+            placeholder="Digite seu nome"
+            icone="person-outline"
+            autoCapitalize="words"
+            value={nome}
+            onChangeText={setNome}
+          />
 
-      <Campo
-        label="Data de Nascimento"
-        placeholder="Data de Nascimento (ex: DD/MM/AAAA)"
-        accessibilityHint="Digite dia, mês e ano"
-        value={nascimento}
-        onChangeText={(texto) => setNascimento(formatarData(texto))}
-        keyboardType="numeric"
-      />
+          <Campo
+            label="Data de Nascimento"
+            placeholder="DD/MM/AAAA"
+            icone="calendar-outline"
+            accessibilityHint="Digite dia, mês e ano"
+            value={nascimento}
+            onChangeText={(texto) => setNascimento(formatarData(texto))}
+            keyboardType="numeric"
+            maxLength={10}
+          />
 
-      <Campo
-        label="CPF"
-        placeholder="Digite seu CPF"
-        value={cpf}
-        onChangeText={(texto) => setCpf(formatarCPF(texto))}
-        keyboardType="numeric"
-      />
+          <Campo
+            label="CPF"
+            placeholder="000.000.000-00"
+            icone="card-outline"
+            value={cpf}
+            onChangeText={(texto) => setCpf(formatarCPF(texto))}
+            keyboardType="numeric"
+            maxLength={14}
+          />
 
-      <CampoTelefone
-        value={telefone}
-        onChangeText={setTelefone}
-        pais={pais}
-        onChangePais={setPais}
-      />
+          <CampoTelefone
+            value={telefone}
+            onChangeText={setTelefone}
+            pais={pais}
+            onChangePais={setPais}
+          />
 
-      <Campo
-        label="E-Mail"
-        placeholder="Digite seu e-mail"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-      />
+          <Campo
+            label="E-mail"
+            placeholder="Digite seu e-mail"
+            icone="mail-outline"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+          />
 
-      <Campo
-        label="Senha"
-        placeholder="Digite sua senha"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry={!verSenha}
-        direita={
-          <Pressable
-            onPress={() => setVerSenha(!verSenha)}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel={verSenha ? 'Ocultar senha' : 'Mostrar senha'}
-          >
-            <Ionicons
-              name={verSenha ? 'eye-outline' : 'eye-off-outline'}
-              size={20}
-              color={'#D3D3D3'}
-            />
-          </Pressable>
-        }
-      />
-
-      <Campo
-        label="Confirmar senha"
-        placeholder="Confirme sua senha"
-        value={confirmar}
-        onChangeText={setConfirmar}
-        secureTextEntry={!verConfirmar}
-        direita={
-          <Pressable
-            onPress={() => setVerConfirmar(!verConfirmar)}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel={
-              verConfirmar
-                ? 'Ocultar confirmação de senha'
-                : 'Mostrar confirmação de senha'
+          <Campo
+            label="Senha"
+            placeholder="Mínimo de 6 caracteres"
+            icone="lock-closed-outline"
+            value={senha}
+            onChangeText={setSenha}
+            secureTextEntry={!verSenha}
+            direita={
+              <Pressable
+                onPress={() => setVerSenha(!verSenha)}
+                hitSlop={12}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  verSenha ? 'Ocultar senha' : 'Mostrar senha'
+                }
+              >
+                <Ionicons
+                  name={verSenha ? 'eye-outline' : 'eye-off-outline'}
+                  size={20}
+                  color="#94A3B8"
+                />
+              </Pressable>
             }
-          >
-            <Ionicons
-              name={verConfirmar ? 'eye-outline' : 'eye-off-outline'}
-              size={20}
-              color={'#D3D3D3'}
-            />
-          </Pressable>
-        }
-      />
+          />
 
-      <Pressable
-        style={styles.botao}
-        onPress={continuar}
-        accessibilityRole="button"
-        accessibilityLabel="Continuar cadastro"
-      >
-        <Text style={styles.botaoTexto}>Continuar cadastro</Text>
-      </Pressable>
-    </ScrollView>
+          <Campo
+            label="Confirmar senha"
+            placeholder="Repita sua senha"
+            icone="shield-checkmark-outline"
+            value={confirmar}
+            onChangeText={setConfirmar}
+            secureTextEntry={!verConfirmar}
+            direita={
+              <Pressable
+                onPress={() => setVerConfirmar(!verConfirmar)}
+                hitSlop={12}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  verConfirmar
+                    ? 'Ocultar confirmação de senha'
+                    : 'Mostrar confirmação de senha'
+                }
+              >
+                <Ionicons
+                  name={verConfirmar ? 'eye-outline' : 'eye-off-outline'}
+                  size={20}
+                  color="#94A3B8"
+                />
+              </Pressable>
+            }
+          />
+
+          <Pressable
+            style={styles.botao}
+            onPress={continuar}
+            accessibilityRole="button"
+            accessibilityLabel="Continuar cadastro"
+          >
+            <Text style={styles.botaoTexto}>Continuar cadastro</Text>
+          </Pressable>
+
+          <View style={styles.loginContainer}>
+            <Text style={styles.loginTexto}>Já tem uma conta?</Text>
+            <Pressable
+              onPress={() => router.replace('/login')}
+              accessibilityRole="link"
+              accessibilityLabel="Entrar"
+            >
+              <Text style={styles.loginLink}>Entrar</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <Text style={styles.footerText}>HeliosFit • Treino & Performance</Text>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

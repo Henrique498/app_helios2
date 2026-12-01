@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: '#0A0F1D' },
+  tela: { flex: 1, backgroundColor: '#0B1220' },
   conteudo: { paddingHorizontal: 20, paddingTop: 56, paddingBottom: 40 },
 
   cabecalho: { alignItems: 'center', marginBottom: 28 },
   voltar: { position: 'absolute', left: 0, top: 6 },
   logo: { color: '#FFFFFF', fontSize: 34 },
-  logoGym: { color: '#FFCC00' },
+  logoGym: { color: '#7DD3FC' },
   subtitulo: {
     color: '#FFFFFF',
     fontSize: 16,
@@ -23,18 +23,18 @@ export const styles = StyleSheet.create({
     marginBottom: 28,
     overflow: 'hidden',
   },
-  cardDestaque: { backgroundColor: '#FFB800', borderColor: '#FFB800' },
+  cardDestaque: { backgroundColor: '#38BDF8', borderColor: '#38BDF8' },
 
   topo: {
     paddingHorizontal: 14,
     paddingTop: 8,
     paddingBottom: 6,
     borderBottomWidth: 1,
-    borderBottomColor: '#FFB800',
+    borderBottomColor: '#38BDF8',
   },
   topoDestaque: { borderBottomColor: '#000000' },
   plano: { color: '#FFFFFF', fontSize: 32, fontWeight: '900' },
-  nomePlano: { color: '#FFB800', fontWeight: '400' },
+  nomePlano: { color: '#38BDF8', fontWeight: '400' },
   nomePlanoDestaque: { color: '#000000' },
 
   preco: {

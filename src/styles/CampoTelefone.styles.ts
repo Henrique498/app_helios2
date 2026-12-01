@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   modalTitulo: {
-    color: '#FFB800',
+    color: '#38BDF8',
     fontSize: 18,
     textAlign: 'center',
     marginBottom: 12,

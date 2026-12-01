@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0F1D',
+    backgroundColor: '#0B1220',
   },
   videoBackground: {
     position: 'absolute',
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)', 
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
   },
   content: {
     flex: 1,
@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
     marginBottom: 24,
   },
   button: {
-    backgroundColor: '#FCA311',
+    backgroundColor: '#38BDF8',
     width: '100%',
     paddingVertical: 16,
     borderRadius: 30,
@@ -80,7 +80,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
   },
   loginLink: {
-    color: '#FCA311',
+    color: '#38BDF8',
     fontWeight: 'bold',
     textDecorationLine: 'underline',
   },
