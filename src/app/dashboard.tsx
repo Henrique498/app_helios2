@@ -32,7 +32,6 @@ export default function Dashboard() {
   useEffect(() => {
     usuarioLogado().then((u) => {
       if (!u) return;
-      // primeiro nome do cadastro; se faltar, usa a parte antes do @ do e-mail
       setNome(u.nome?.trim().split(' ')[0] || u.email.split('@')[0]);
       setCartaoFinal(u.cartaoFinal ?? null);
     });
@@ -86,39 +85,53 @@ export default function Dashboard() {
     <ScrollView style={styles.tela} contentContainerStyle={styles.conteudo}>
       <View style={styles.cabecalho}>
         <Pressable
+          style={styles.cabecalhoBotao}
           onPress={() => setMenuAberto(true)}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           accessibilityRole="button"
           accessibilityLabel="Abrir menu"
         >
-          <Ionicons name="menu" size={26} color="#FFFFFF" />
+          <Ionicons name="menu" size={22} color="#FFFFFF" />
         </Pressable>
 
         <Text style={styles.logo}>
-          Helios<Text style={styles.logoGym}>Gym</Text>
+          Academia<Text style={styles.logoGym}> Master</Text>
         </Text>
 
         <Pressable
+          style={styles.cabecalhoBotao}
           hitSlop={12}
           accessibilityRole="button"
           accessibilityLabel="Notificações"
-          onPress={() => {}}
+          onPress={() =>
+            Alert.alert(
+              'Notificações',
+              'Você está em dia com seus treinos! Nenhuma nova notificação.'
+            )
+          }
         >
-          <Ionicons name="notifications-outline" size={24} color="#FFFFFF" />
+          <Ionicons name="notifications-outline" size={21} color="#FFFFFF" />
         </Pressable>
       </View>
 
       <View style={styles.corpo}>
         <View style={styles.saudacao}>
-          <Ionicons
-            name="person-circle"
-            size={52}
-            color="#FFB800"
-            importantForAccessibility="no"
-          />
-          <Text style={styles.saudacaoTexto} accessibilityRole="header">
-            Olá, {nome}!
-          </Text>
+          <View style={styles.avatarContainer}>
+            <Ionicons
+              name="person"
+              size={24}
+              color="#38BDF8"
+              importantForAccessibility="no"
+            />
+          </View>
+          <View>
+            <Text style={styles.saudacaoTexto} accessibilityRole="header">
+              Olá, {nome}!
+            </Text>
+            <Text style={styles.saudacaoSubtitulo}>
+              Bora manter a constância hoje
+            </Text>
+          </View>
         </View>
 
         <CalendarioRotina />
@@ -129,13 +142,21 @@ export default function Dashboard() {
           accessibilityRole="button"
           accessibilityLabel="Personalizar seu treino"
         >
-          <MaterialCommunityIcons
-            name="dumbbell"
-            size={30}
-            color="#000000"
+          <View style={styles.botaoTreinoEsquerda}>
+            <MaterialCommunityIcons
+              name="dumbbell"
+              size={26}
+              color="#FFFFFF"
+              importantForAccessibility="no"
+            />
+            <Text style={styles.botaoTreinoTexto}>Personalizar seu treino</Text>
+          </View>
+          <Ionicons
+            name="chevron-forward"
+            size={22}
+            color="#FFFFFF"
             importantForAccessibility="no"
           />
-          <Text style={styles.botaoTreinoTexto}>Personalizar seu treino</Text>
         </Pressable>
 
         <View style={styles.atalhos}>
@@ -152,7 +173,7 @@ export default function Dashboard() {
               <Ionicons
                 name="stats-chart"
                 size={20}
-                color="#FFB800"
+                color="#38BDF8"
                 importantForAccessibility="no"
               />
             </View>
@@ -173,7 +194,7 @@ export default function Dashboard() {
               <Ionicons
                 name="camera-outline"
                 size={20}
-                color="#FFB800"
+                color="#38BDF8"
                 importantForAccessibility="no"
               />
             </View>
@@ -185,26 +206,28 @@ export default function Dashboard() {
         {plano.id === 'black' ? <DayShake /> : null}
 
         <View
-          style={styles.cartao}
+          style={styles.cartaoDestaque}
           accessible
           accessibilityLabel={`Plano ${plano.nome}, ${plano.preco} por mês. Próxima renovação em 01 de maio de 2027. Status: ativo`}
         >
           <View style={styles.planoTopo}>
             <View>
               <View style={styles.selo}>
-                <Text style={styles.seloTexto}>Plano {plano.nome}</Text>
+                <Text style={styles.seloTexto}>Assinatura Ativa</Text>
               </View>
               <Text style={styles.planoNome}>
                 Plano <Text style={styles.planoNomeDestaque}>{plano.nome}</Text>
               </Text>
               <Text style={styles.planoPreco}>{plano.preco} / Mês</Text>
             </View>
-            <Ionicons
-              name="star-outline"
-              size={26}
-              color="#FFB800"
-              importantForAccessibility="no"
-            />
+            <View style={styles.estrelaBadge}>
+              <Ionicons
+                name="star"
+                size={22}
+                color="#38BDF8"
+                importantForAccessibility="no"
+              />
+            </View>
           </View>
 
           <View style={styles.divisor} />
@@ -214,7 +237,7 @@ export default function Dashboard() {
             <Ionicons
               name="calendar-outline"
               size={18}
-              color="#FFB800"
+              color="#38BDF8"
               importantForAccessibility="no"
             />
             <Text style={styles.renovacaoData}>01 de Maio de 2027</Text>
@@ -222,13 +245,13 @@ export default function Dashboard() {
         </View>
 
         <View style={styles.cartao}>
-          <Text style={styles.rotulo}>Forma de pagamento</Text>
+          <Text style={styles.rotulo}>FORMA DE PAGAMENTO</Text>
           <View style={styles.pagLinha}>
             <View style={styles.pagInfo}>
               <Ionicons
-                name="card"
-                size={26}
-                color="#FFFFFF"
+                name="card-outline"
+                size={24}
+                color="#38BDF8"
                 importantForAccessibility="no"
               />
               <Text
@@ -256,7 +279,7 @@ export default function Dashboard() {
 
           <View style={styles.divisor} />
 
-          <Text style={styles.rotulo}>Status do plano</Text>
+          <Text style={styles.rotulo}>STATUS DO PLANO</Text>
           <View style={styles.statusLinha}>
             <View style={styles.ponto} />
             <Text style={styles.statusTexto}>Ativo</Text>
@@ -264,13 +287,13 @@ export default function Dashboard() {
         </View>
 
         <Pressable
-          style={styles.botaoPrincipal}
+          style={styles.botaoSecundario}
           onPress={() => setModalPlano(true)}
           accessibilityRole="button"
-          accessibilityLabel={TEXTO_GERENCIAR[plano.id]}
+          accessibilityLabel={TEXTO_GERENCIAR[plano.id] ?? 'Gerenciar Plano'}
         >
-          <Text style={styles.botaoPrincipalTexto}>
-            {TEXTO_GERENCIAR[plano.id]}
+          <Text style={styles.botaoSecundarioTexto}>
+            {TEXTO_GERENCIAR[plano.id] ?? 'Gerenciar Plano'}
           </Text>
         </Pressable>
 
@@ -307,7 +330,7 @@ export default function Dashboard() {
               <Ionicons
                 name="accessibility-outline"
                 size={20}
-                color="#FFB800"
+                color="#38BDF8"
               />
               <Text style={styles.menuItemTexto}>Acessibilidade</Text>
             </Pressable>
@@ -318,7 +341,7 @@ export default function Dashboard() {
               accessibilityRole="button"
               accessibilityLabel="Sair da conta"
             >
-              <Ionicons name="log-out-outline" size={20} color="#FF4D4D" />
+              <Ionicons name="log-out-outline" size={20} color="#FB7185" />
               <Text style={styles.menuItemSairTexto}>Sair</Text>
             </Pressable>
           </View>
@@ -381,7 +404,7 @@ export default function Dashboard() {
                     <Ionicons
                       name="chevron-forward"
                       size={20}
-                      color="#FFB800"
+                      color="#38BDF8"
                     />
                   )}
                 </Pressable>

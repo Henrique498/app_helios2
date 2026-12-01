@@ -50,7 +50,7 @@ export default function DayShake() {
 
   return (
     <LinearGradient
-      colors={['#0D1B2A', '#0D1B2A', '#3F3720']}
+      colors={['#0D1B2A', '#0D1B2A', '#808080']}
       locations={[0, 0.45, 1]}
       style={styles.card}
     >

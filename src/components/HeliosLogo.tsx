@@ -32,7 +32,7 @@ export function HeliosLogo({
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel="Helios Gym"
+      accessibilityLabel="Academia Master"
       style={[
         {
           flexDirection: 'row',
@@ -52,7 +52,7 @@ export function HeliosLogo({
             letterSpacing: 0.8,
           }}
         >
-          Helios
+          Academia Master
         </Text>
       )}
 
